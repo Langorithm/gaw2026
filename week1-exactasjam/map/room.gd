@@ -10,7 +10,7 @@ var is_cleared: bool = false
 
 func _ready():
 	body_entered.connect(_on_body_entered)
-	await get_tree().create_timer(.05).timeout # Wait a frame to ensure everything is loaded before we search for enemies
+	await get_tree().create_timer(.05).timeout
 	_store_enemies()
 # enemies.assign(find_children("*", "Enemy", true, false))
 

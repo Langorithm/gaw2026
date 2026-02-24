@@ -7,23 +7,36 @@ extends CharacterBody2D
 @export var max_hp = 4
 
 var fire_timer = 0.0
-var spell_buffer = []
+var spell_buffer = ''
 var is_chanting = false
 var _current_hp = max_hp
+var spells = {
+	"UDLR": func(): print("Fireball"),
+	"UU": func(): print("Updraft"),
+	"DD": func(): print("Ground Slam"),
+	"LDR": func(): print("Dash"),
+}
 
 @onready var sprite := %AnimatedSprite2D
+@onready var buffer_hint: Label = %BufferHint
 
 
 func _physics_process(delta):
 	if _current_hp <= 0:
 		return
+
+	buffer_hint.text = _spell_buffer_hint_replace(spell_buffer)
 	var move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
-	if move_input != Vector2.ZERO and sprite.animation != "move":
-		sprite.play('move')
+	if not is_chanting:
+		if move_input != Vector2.ZERO and sprite.animation != "move":
+			sprite.play('move')
 
-	if move_input == Vector2.ZERO and sprite.animation != "idle":
-		sprite.play('idle')
+		if move_input == Vector2.ZERO and sprite.animation != "idle":
+			sprite.play('idle')
+	else:
+		if sprite.animation != "cast":
+			sprite.play("cast")
 
 	if move_input.x < 0:
 		sprite.flip_h = true
@@ -72,18 +85,20 @@ func shoot(dir):
 
 func handle_spell_input():
 	if Input.is_action_just_pressed("fire_up"):
-		spell_buffer.append("U")
+		spell_buffer += "U"
 	if Input.is_action_just_pressed("fire_down"):
-		spell_buffer.append("D")
+		spell_buffer += "D"
 	if Input.is_action_just_pressed("fire_left"):
-		spell_buffer.append("L")
+		spell_buffer += "L"
 	if Input.is_action_just_pressed("fire_right"):
-		spell_buffer.append("R")
+		spell_buffer += "R"
 
 
 func cast_spell():
-	print("Attempting to cast: ", spell_buffer)
-	spell_buffer.clear()
+	# print("Attempting to cast: ", spell_buffer)
+	var spell_action = spells.get(spell_buffer, func(): print("Fizzle - ", spell_buffer))
+	spell_action.call()
+	spell_buffer = ''
 
 
 func take_damage(amount):
@@ -105,3 +120,7 @@ func _play_hit_effect():
 	var t = get_tree().create_tween()
 	t.tween_property(sprite, 'modulate', Color(10, 10, 10), 0.1)
 	t.tween_property(sprite, 'modulate', Color.WHITE, 0.1)
+
+
+func _spell_buffer_hint_replace(buffer_string: String) -> String:
+	return buffer_string.replace("U", "↑").replace("D", "↓").replace("L", "←").replace("R", "→")

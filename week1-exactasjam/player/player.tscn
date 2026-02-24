@@ -274,6 +274,13 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_boad6"]
+font_size = 45
+font_color = Color(0, 0.84785455, 0.8297391, 1)
+outline_color = Color(0.86, 0.6306667, 0, 0)
+shadow_size = 7
+shadow_color = Color(0, 0, 0, 0.42745098)
+
 [node name="Player" type="CharacterBody2D" unique_id=1311402274 groups=["Player"]]
 motion_mode = 1
 script = ExtResource("1_oul6g")
@@ -295,6 +302,17 @@ unique_name_in_owner = true
 position = Vector2(1.0000001, -7)
 scale = Vector2(4.1875, 4.187501)
 sprite_frames = SubResource("SpriteFrames_hg6s5")
-animation = &"idle"
+animation = &"cast"
 autoplay = "idle"
-frame_progress = 0.58182406
+frame_progress = 0.2853422
+
+[node name="BufferHint" type="Label" parent="." unique_id=1232370081]
+unique_name_in_owner = true
+offset_left = -156.0
+offset_top = 93.0
+offset_right = 162.0
+offset_bottom = 148.0
+text = "↑→↓←"
+label_settings = SubResource("LabelSettings_boad6")
+horizontal_alignment = 1
+vertical_alignment = 1
