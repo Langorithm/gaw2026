@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bf365mqod1qad"]
+
+[ext_resource type="PackedScene" uid="uid://duyu3fvijlhuq" path="res://ui/main_menu/real_button.tscn" id="2_mu8pm"]
+
+[node name="MainMenu" type="Control" unique_id=1310475347]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2099800892]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -122.0
+offset_right = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="PlayButton" parent="VBoxContainer" unique_id=717088726 instance=ExtResource("2_mu8pm")]
+layout_mode = 2
+
+[node name="OptionsButton2" parent="VBoxContainer" unique_id=1084310533 instance=ExtResource("2_mu8pm")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1356301736]
+layout_mode = 2
+
+[node name="CreditsButton" parent="VBoxContainer/HBoxContainer" unique_id=1643457510 instance=ExtResource("2_mu8pm")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ExitButton" parent="VBoxContainer/HBoxContainer" unique_id=1443546173 instance=ExtResource("2_mu8pm")]
+layout_mode = 2
+size_flags_horizontal = 3

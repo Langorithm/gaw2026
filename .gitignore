@@ -1,0 +1,15 @@
+# Godot-specific ignores (Recursive for all sub-folders)
+**/.godot/
+**/export_presets.cfg
+**/*.translation
+**/mono/
+**/*.mono/
+**/.mono/
+
+# OS-specific ignores
+.DS_Store
+Thumbs.db
+
+# Large asset ignores (Optional - keep raw blends/psds out of Godot folders)
+**/raw_assets/
+captures/*

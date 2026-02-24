@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://dq3f4y7h7q3dc"]
+
+[ext_resource type="FontFile" uid="uid://cyxs12la14kt6" path="res://ui/theme/Figtree-VariableFont_wght.ttf" id="1_2nvrx"]
+
+[resource]
+default_font = ExtResource("1_2nvrx")

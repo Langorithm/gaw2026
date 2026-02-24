@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dc837fiif30xg"]
+
+[ext_resource type="Script" uid="uid://blekmr60silrb" path="res://map/room.gd" id="1_tm1bn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb5d"]
+size = Vector2(1600, 935)
+
+[sub_resource type="Gradient" id="Gradient_l0b50"]
+offsets = PackedFloat32Array(0.076233186, 0.84753364, 1)
+colors = PackedColorArray(0.14, 0.064399995, 0.08708002, 0.27450982, 0.14, 0.064399995, 0.08708002, 0.39072913, 0.14, 0.064399995, 0.08708002, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tm1bn"]
+gradient = SubResource("Gradient_l0b50")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[node name="Room" type="Area2D" unique_id=580136298]
+collision_layer = 6
+collision_mask = 3
+script = ExtResource("1_tm1bn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1377997745]
+shape = SubResource("RectangleShape2D_feb5d")
+debug_color = Color(0.24313726, 0.16078432, 0.5137255, 0.10980392)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1706701352]
+scale = Vector2(25.3125, 14.375)
+texture = SubResource("GradientTexture2D_tm1bn")

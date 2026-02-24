@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://duyu3fvijlhuq"]
+
+[ext_resource type="Texture2D" uid="uid://c6n4u4cdo2abu" path="res://ui/main_menu/play-icon.png" id="1_lldn2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mu8pm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_omy8q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i5wg5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3c04x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_joh67"]
+
+[node name="RealButton" type="PanelContainer" unique_id=717088726]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=9064415]
+layout_mode = 2
+
+[node name="VBoxContainer" type="BoxContainer" parent="MarginContainer" unique_id=1863069770]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1540137717]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("1_lldn2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1102406694]
+layout_mode = 2
+text = "PLAY"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1034665451]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mu8pm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_omy8q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_i5wg5")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3c04x")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joh67")

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ChaseBehaviour" format=3 uid="uid://vkbe7tvmgqmx"]
+
+[ext_resource type="Script" uid="uid://bxvti483tc76t" path="res://enemy/behaviors/chase_behaviour.gd" id="1_q8gw4"]
+
+[resource]
+script = ExtResource("1_q8gw4")
+metadata/_custom_type_script = "uid://bxvti483tc76t"

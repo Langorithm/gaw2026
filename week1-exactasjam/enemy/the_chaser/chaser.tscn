@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://bnk5mlgml7qkr"]
+
+[ext_resource type="Script" uid="uid://bm0rl6mq82cmy" path="res://enemy/enemy.gd" id="1_eudkp"]
+[ext_resource type="Texture2D" uid="uid://8jhawqoa6mhh" path="res://enemy/the_chaser/Bat_Sprite_Sheet.png" id="2_ec6m2"]
+[ext_resource type="Script" uid="uid://bxvti483tc76t" path="res://enemy/behaviors/chase_behaviour.gd" id="2_puqaa"]
+
+[sub_resource type="Resource" id="Resource_sg1r6"]
+script = ExtResource("2_puqaa")
+metadata/_custom_type_script = "uid://bxvti483tc76t"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_puqaa"]
+radius = 30.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyv0n"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_il6g3"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aj5rh"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgtjv"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(48, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykr2c"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(64, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohmun"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_froe8"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(16, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1b1g"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(32, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr6bg"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(48, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qs0t"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(64, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puqaa"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sg1r6"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(16, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wje31"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(32, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76at8"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(48, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s44j2"]
+atlas = ExtResource("2_ec6m2")
+region = Rect2(64, 24, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ohmun"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pyv0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_il6g3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aj5rh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgtjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykr2c")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohmun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_froe8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1b1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr6bg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qs0t")
+}],
+"loop": false,
+"name": &"die",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puqaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sg1r6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wje31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76at8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s44j2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 14.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_boad6"]
+offsets = PackedFloat32Array(0, 0.6233184)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_puqaa"]
+gradient = SubResource("Gradient_boad6")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Animation" id="Animation_sg1r6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+
+[sub_resource type="Animation" id="Animation_wje31"]
+resource_name = "attack"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["attack"],
+"method": &"trigger_behavior_method"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_pyv0n"]
+resource_name = "die"
+length = 1.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"die"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.0333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"die"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_puqaa"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sg1r6"]
+_data = {
+&"RESET": SubResource("Animation_sg1r6"),
+&"attack": SubResource("Animation_wje31"),
+&"die": SubResource("Animation_pyv0n"),
+&"idle": SubResource("Animation_puqaa")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sg1r6"]
+radius = 47.169907
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1311402274]
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_eudkp")
+active_behaviour = SubResource("Resource_sg1r6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=470411805]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_puqaa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=826145744]
+unique_name_in_owner = true
+position = Vector2(0, 22)
+scale = Vector2(5.875, 5.875001)
+sprite_frames = SubResource("SpriteFrames_ohmun")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Glow" type="Sprite2D" parent="AnimatedSprite2D" unique_id=1896919157]
+self_modulate = Color(0.51, 0.23459998, 0.23918992, 0.5137255)
+show_behind_parent = true
+position = Vector2(-0.17021278, -3.0638294)
+scale = Vector2(0.26063833, 0.2606383)
+texture = SubResource("GradientTexture2D_puqaa")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1648408779]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_sg1r6")
+autoplay = &"idle"
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1939400757]
+unique_name_in_owner = true
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="AttackArea" unique_id=1342958057]
+shape = SubResource("CircleShape2D_sg1r6")
+debug_color = Color(0.95191807, 0.22262722, 0, 0.03529412)

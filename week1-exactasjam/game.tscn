@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bxnn88asj2757"]
+
+[ext_resource type="PackedScene" uid="uid://ccwwts7o8q66u" path="res://player/player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://rognnf2fssxv" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://bnk5mlgml7qkr" path="res://enemy/the_chaser/chaser.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://dc837fiif30xg" path="res://map/room.tscn" id="2_fc0e3"]
+[ext_resource type="Script" uid="uid://dkegw4l5hv67d" path="res://core/systems/camera/camera_2d.gd" id="4_7jktm"]
+
+[node name="Game" type="Node2D" unique_id=1143231231]
+script = ExtResource("1_feb5d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1593173836]
+layer = -100
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=270723040]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03311618, 0.035563946, 0.09677643, 1)
+
+[node name="Room" parent="." unique_id=580136298 instance=ExtResource("2_fc0e3")]
+
+[node name="Room2" parent="." unique_id=1980450718 instance=ExtResource("2_fc0e3")]
+position = Vector2(4, -947)
+
+[node name="Room3" parent="." unique_id=762177569 instance=ExtResource("2_fc0e3")]
+position = Vector2(1638, -951)
+
+[node name="Player" parent="." unique_id=1311402274 instance=ExtResource("1_80nbo")]
+position = Vector2(76, 768)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=257645460]
+position_smoothing_enabled = true
+script = ExtResource("4_7jktm")
+
+[node name="Enemy" parent="." unique_id=353362066 instance=ExtResource("2_e2o6t")]
+position = Vector2(-496, -1212)
+
+[node name="Enemy2" parent="." unique_id=1207884367 instance=ExtResource("2_e2o6t")]
+position = Vector2(-570, -1013)
+
+[node name="Enemy3" parent="." unique_id=617818722 instance=ExtResource("2_e2o6t")]
+position = Vector2(-60, -1253)
+
+[node name="Enemy4" parent="." unique_id=357050223 instance=ExtResource("2_e2o6t")]
+position = Vector2(594, -619)
+
+[node name="Enemy6" parent="." unique_id=132624669 instance=ExtResource("2_e2o6t")]
+position = Vector2(589, -297)
+
+[node name="Enemy5" parent="." unique_id=767184547 instance=ExtResource("2_e2o6t")]
+position = Vector2(610, -1252)
